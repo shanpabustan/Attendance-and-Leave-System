@@ -1,0 +1,624 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    /*MAIN THEME COLORS*/
+    --first-color: #0e2431;
+    --second-color: #0787C6;
+    --third-color: #777;
+    --fourth-color: #005885;
+
+    /*HOVER COLOR*/
+    --hover-color: #0573aa;
+    --hover-color1: rgb(8, 82, 119);
+
+
+    /*BACKGROUND COLORS*/
+    --body-bg-color: #fefefe;
+    --card-bg-color: #fff;
+    --modal-bg-color: #fff;
+    --bg-transparent-color: rgba(0, 0, 0, 0.1);
+    --transparent-color-01: rgba(0, 0, 0, 0.1);
+    --transparent-color-02: rgba(106, 89, 209, 0.1);
+    --line-color: #d7d7d7;
+
+    /*COLOR FILTERS*/
+    --color-filter: invert(1);
+
+    /*BOX SHADOW*/
+    --box-shadow: 0px 0px 20px rgb(0 0 0 / 10%);
+
+    /*FONT SIZE*/
+    --small-font-size: 0.9em;
+    --normal-font-size: 1em;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container{
+    position: relative;
+    width: 100%;
+}
+
+/* NAVIGATION */
+.navigation{
+    position: fixed;
+    width: 300px;
+    height: 100%;
+    background: var(--second-color);
+    border-left: 10px solid var(--second-color);
+    overflow: hidden;
+    transition: 0.5s ease;
+}
+
+.navigation.active{
+    width: 80px;
+}
+
+.navigation ul{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.navigation ul li{
+    position: relative;
+    width: 100%;
+    list-style: none;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+}
+
+.navigation ul li:hover,
+.navigation ul li.hovered{
+    background-color: #fff;
+}
+
+.navigation ul li:nth-child(1){
+    margin-bottom: 40px;
+    pointer-events: none;
+}
+
+.navigation ul li a{
+    position: relative;
+    display: block;
+    width: 100%;
+    display: flex;
+    text-decoration: none;
+    color: #fff;
+}
+
+.navigation ul li:hover a,
+.navigation ul li.hovered a{
+    color: var(--second-color);
+}
+
+.navigation ul li a .icon{
+    position: relative;
+    display: block;
+    min-width: 60px;
+    height: 60px;
+    line-height: 75px;
+    text-align: center;
+}
+
+.navigation ul li a .icon ion-icon{
+    font-size: 1.75rem;
+}
+
+.navigation ul li a .logo-name{
+    font-size: 1.3em;
+    font-weight: 600;
+    position: relative;
+    display: block;
+    padding: 0 10px;
+    height: 60px;
+    line-height: 60px;
+    text-align: start;
+    white-space: nowrap;
+}
+
+.navigation ul li a .title{
+    position: relative;
+    display: block;
+    padding: 0 10px;
+    font-size: 0.95em;
+    line-height: 60px;
+    text-align: start;
+    white-space: nowrap;
+}
+
+.navigation ul li:hover a::before,
+.navigation ul li.hovered a::before{
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -50px;
+    width: 50px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 50%;
+    box-shadow: 35px 35px 0 10px white;
+    pointer-events: none;
+}
+
+.navigation ul li:hover a::after,
+.navigation ul li.hovered a::after{
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -50px;
+    width: 50px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 50%;
+    box-shadow: 35px -35px 0 10px white;
+    pointer-events: none;
+}
+
+/* MAIN */
+.main{
+    position: absolute;
+    width: calc(100% - 300px);
+    left: 300px;
+    min-height: 100vh;
+    transition: 0.5s ease;
+}
+
+.main.active{
+    width: calc(100% - 80px);
+    left: 80px;
+}
+
+.topbar{
+    position: -webkit-sticky;
+    position: sticky;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    box-shadow: var(--box-shadow);
+}
+
+.toggle-and-page-name{
+    display: flex;
+    align-items: center;
+}
+
+.page-name h2{
+    color: var(--second-color);
+    font-size: 1.3em;
+    font-weight: 400;
+}
+
+.toggle{
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: var(--second-color);
+    transition: 0.5s;
+}
+
+.toggle:hover{
+    color: var(--hover-color);
+}
+
+#datetime{
+    background: var(--second-color);
+    color: #fff;
+    font-size: 1em;
+    font-weight: 400;
+    border-radius: 5px;
+    padding: 5px 15px;
+    margin-right: 10px;
+}
+
+/* WELCOME*/
+.profile-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 15px 50px;
+}
+
+.welcome-container {
+    display: flex;
+    align-items: center;
+}
+
+.image-container {
+    margin-right: 20px; 
+    width: 21%; 
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.image-container:hover img{
+    transform: scale(1.1);
+}
+
+.name-container {
+    text-align: left;
+    margin: -10px -20px;
+}
+
+.name-container h2 {
+    font-size: 1.5em;
+    font-weight: 400;
+    margin-left: 3px;
+}
+
+.name-container h1{
+    font-size: 3em;
+    margin: -13px 0;
+}
+
+.name-container h2, h1, p{
+    color: var(--first-color);
+}
+
+/* EMPLOYEE INFORMATION */
+.info-container{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 15px 50px;
+    width: 93%;
+    background: var(--card-bg-color);
+    box-shadow: var(--box-shadow);
+    border-left: 10px solid var(--second-color);
+    border-radius: 10px;
+}
+
+.first-list li, .second-list li{
+    position: relative;
+    list-style: none;
+    margin: 15px;
+}
+
+.first-list{
+    padding: 20px;
+    margin: 0 40px 0 50px;
+}
+
+/* ATTENDANCE SECTION */
+.attendance-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+    margin: 0;
+}
+
+#attendance-container {
+    text-align: center;
+    border-left: 10px solid var(--second-color);
+    border-radius: 10px;
+    background: var(--card-bg-color);
+    box-shadow: var(--box-shadow);
+    padding: 30px 300px;
+}
+
+#attendance-message {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.attendance-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+#timeInBtn {
+    background-color: var(--second-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+#timeOutBtn {
+    background-color: var(--fourth-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+#timeInBtn:hover{
+    background-color: var(--hover-color);
+    transform: translateY(-10px);
+    transition: .3s ease;
+}
+
+#timeOutBtn:hover{
+    background-color: var(--hover-color1);
+    transform: translateY(-10px);
+    transition: .3s ease;
+}
+
+#timeInBtn.time-submitted {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+#timeOutBtn.time-submitted {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+/* ATTENDANCE MODAL STYLES */
+.attendance-modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0,0,0);
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 50px;
+}
+
+#timeModal .attendance-modal-content {
+    background-color: #fefefe;
+    margin: 3% auto;
+    padding: 20px 20px 60px 20px;
+    border: 1px solid #888;
+    width: 50%;
+    position: relative;
+}
+
+#modalTitle{
+    font-weight: 500;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+#timeModal input{
+    border: none;
+    color: var(--first-color);
+    background: var(--transparent-color-02);
+    font-size: var(--normal-font-size);
+    margin-bottom: 20px;
+    width: 100%;
+    padding: 15px 20px 20px 20px;
+    border-radius: 5px;
+}
+
+#timeModal button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--second-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#timeModal button:hover{
+    background-color: var(--hover-color1);
+    transition: .3s ease;
+}
+
+#closeModalBtn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+#closeModalBtn:hover,
+#closeModalBtn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* APPLY FOR LEAVE SECTION */
+.apply-for-leave-section h2{
+    margin: 20px auto 20px 70px;
+    font-weight: 400;
+    font-size: 1.5em;
+}
+
+.leave-form{
+    margin-left: 60px;
+    margin-right: 60px;
+    width: 90%;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    border-left: 10px solid var(--second-color);
+    border-radius: 10px;
+    background: var(--card-bg-color);
+    box-shadow: var(--box-shadow);
+}
+
+.leave-form .first-row{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.leave-form .first-row input{
+    flex: 1;
+    margin: 0 0 5px 10px;
+}
+
+.leave-form .second-row{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.leave-form .second-row input{
+    flex: 1;
+    margin: 0 0 5px 10px;
+}
+
+.leave-form .third-row{
+    width: 49%;
+    margin-bottom: 15px;
+}
+
+.leave-form .third-row select{
+    margin-left: 15px;
+}
+
+.leave-form .fourth-row textarea{
+    margin-left: 15px;
+    margin-right: 5px;
+    width: 98.5%;
+    resize: none;
+}
+
+::placeholder{
+    color: rgba(44, 44, 44, 0.527);
+}
+
+label {
+    display: block;
+    margin: 0 0 8px 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: var(--transparent-color-02);
+}
+
+.submitbutton button {
+    background-color: var(--second-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-left: 15px;
+}
+
+.submitbutton button:hover {
+    background-color: var(--hover-color);
+    transition: 0.3s ease;
+}
+
+/* Modal styles */
+.leave-modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.leave-modal-content{
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.leave-modal-button-container {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.leave-modal-button-container button {
+    background-color: var(--second-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s ease;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-left: 15px;
+}
+
+.leave-modal-button-container button:hover {
+    background-color: var(--hover-color);
+    transition: 0.3s ease;
+}
+
+
+/* LEAVE STATUS SECTION*/
+.leave-status-section h2{
+    margin: 20px auto 20px 70px;
+    font-weight: 400;
+    font-size: 1.5em;
+}
+
+.leave-status-section .table-container table{
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    margin-left: 40px;
+}
+
+.leave-status-section .table-container th{
+    background-color: #0787C6;
+    color: white;
+    margin-left: 300px;
+}
+
+.leave-status-section .table-container td, th{
+    text-align: center;
+    padding: 10px;
+}
+
+.leave-status-section .table-container td{
+    background-color: var(--line-color);
+}
+

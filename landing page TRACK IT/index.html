@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track IT Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+<body>
+
+    <!--HEADER (NAVIGATION)-->
+    <header>
+        <div class="nav-bar">
+            <a href="#" class="logo">Track IT</a>
+            <div class="navigation">
+                <div class="nav-items">
+                    <a href="#home" class="Home">Home</a>
+                    <a href="#about" class="About">About</a>
+                    <a href="#why-us" class="Why Us">Why Us</a>
+                    <a href="#contact" class="Contact">Contact</a>
+                    <div class="nav-buttons">
+                        <a href="#" class="btn log-in">Log In</a>
+                        <a href="\signup(CREATE ACCOUNT)\signup.php" class="btn sign-up">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-btn">&times;</span>
+            <h2>Login Options</h2>
+            <button class="btn login-btn" onclick="window.location.href='/signin(LOGIN)/admin/signin.php'">Login as Admin</button>
+            <button class="btn login-btn" onclick="window.location.href='/signin(LOGIN)/employee/signin.php'">Login as Employee</button>
+        </div>
+    </div>
+
+    <!--HOME SECTION-->
+    <section class="home flex-center" id="home">
+        <div class="home-container">
+            <div class="media-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="info">
+                <h2>Hi, welcome to Track IT!</h2>
+                <h3>Your Business' Partner</h3>
+                <p>With user-friendly tools and seamless integration, managing attendance becomes a must-do, not a headache. Join us and experience the ease of staying organized and informed every step of the way!
+                </p>
+                <a href="" class="btn">Get Started <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="home-img">
+                <img src="assets/main.png" alt="image">
+            </div>
+        </div>
+        <a href="#about" class="scroll-down">Scroll Down <i class="fas fa-arrow-down"></i></a>
+    </section>
+
+    <!--ABOUT SECTION-->
+    <section class="about section" id="about">
+        <div class="container flex-center">
+            <h1 class="section-title-01">About Us</h1>
+            <h2 class="section-title-02">About Us</h2>
+            <div class="content flex-center">
+                <div class="about-img">
+                    <img src="assets/about.png" alt="image">
+                </div>
+                <div class="about-info">
+                    <div class="description">
+                        <h3>Track IT</h3>
+                        <h4>A Leading <span>Attendance</span> and <span>Leave</span> Management</h4>
+                        <p>Welcome to our Attendance and Leave Management System, where precision meets simplicity! At Track It we understand the critical importance of efficient workforce management, and our robust system is meticulously designed to streamline your attendance and leave processes effortlessly. With user-friendly interfaces and cutting-edge technology, our platform empowers businesses to effortlessly track attendance, manage leaves, and optimize resource allocation. Our commitment to accuracy, security, and seamless integration sets us apart, ensuring that your organization operates at its peak efficiency.</p>
+                    </div>
+                    <ul class="professional-list">
+                        <li class="list-item">
+                            <h3>5+</h3>
+                            <span>Years of Experience</span>
+                        </li>
+                        <li class="list-item">
+                            <h3>3k+</h3>
+                            <span>Satisfied Customers</span>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--WHY US SECTION-->
+    <section class="why-us section" id="why-us">
+        <div class="container flex-center">
+            <h1 class="section-title-01">Why Us</h1>
+            <h2 class="section-title-02">Why Us</h2>
+            <div class="content">
+                <div class="services-description">
+                    <h3>Who Can Benefit</h3>
+                </div>
+                <ul class="service-list">
+                    <li class="service-container">
+                        <div class="service-card">
+                            <i class="fas fa-pencil-ruler"></i>
+                            <h3>For Human Resources</h3>
+                            <div class="learn-more-btn">Learn More <i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="service-modal flex-center">
+                            <div class="service-modal-body">
+                                <i class="fas fa-times modal-close-btn"></i>
+                                <h3>For Human Resources</h3>
+                                <p>Effortlessly manage attendance and leave, freeing,time for strategic tasks,ensuring policy copliance, and gaining valuable insights for decision-making.</p>
+
+                            </div>
+                        </div>
+                    </li>
+                    <li class="service-container">
+                        <div class="service-card">
+                            <i class="fas fa-pencil-ruler"></i>
+                            <h3>For Businesses</h3>
+                            <div class="learn-more-btn">Learn More <i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="service-modal flex-center">
+                            <div class="service-modal-body">
+                                <i class="fas fa-times modal-close-btn"></i>
+                                <h3>For Businesses</h3>
+                                <p>Streamlin eworkforce operations,cut costs,improve planning, reduce abseenteism, and create healthier, more productive workplace.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="service-container">
+                        <div class="service-card">
+                            <i class="fas fa-pencil-ruler"></i>
+                            <h3>For Employees</h3>
+                            <div class="learn-more-btn">Learn More <i class="fas fa-arrow-right"></i></div>
+                        </div>
+                        <div class="service-modal flex-center">
+                            <div class="service-modal-body">
+                                <i class="fas fa-times modal-close-btn"></i>
+                                <h3>For Employees</h3>
+                                <p>Easily track attendance, request leave, and maintain work-life balance with user-friendly tools, ensuring fair and transparent policies for a happier work environment.</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!--CONTACT SCTION-->
+    <section class="contact section" id="contact">
+        <div class="container flex-center">
+            <h1 class="section-title-01">Contact Us</h1>
+            <h2 class="section-title-02">Contact Us</h2>
+            <div class="content">
+                <div class="contact-left">
+                    <h2>Let's Talk</h2>
+                    <ul class="contact-list">
+                        <li>
+                            <h3 class="item-title"><i class="fas fa-phone"></i>Phone</h3>
+                            <span>+63 987-6543-210</span>
+                        </li>
+                        <li>
+                            <h3 class="item-title"><i class="fas fa-envelope"></i>Email Address</h3>
+                            <span><a href="trackit@gmail.com.ph">trackit@gmail.com.ph</a></span>
+                        </li>
+                        <li>
+                            <h3 class="item-title"><i class="fas fa-map-marker-alt"></i>Official Address</h3>
+                            <span>San Pablo, Laguna</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contact-right">
+                    <p>We're always open to discussing your queries.</p>
+                    <form action="" class="contact-form">
+                        <div class="first-row">
+                            <input type="text" placeholder="Name">
+                        </div>
+                        <div class="second-row">
+                            <input type="email" placeholder="Email">
+                            <input type="text" placeholder="Subject">
+                        </div>
+                        <div class="third-row">
+                            <textarea name="message" id=""  rows="7" placeholder="Message"></textarea>
+                        </div>
+                        <button class="btn" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!--FOOTER-->
+<footer>
+    <div class="footer-container">
+        <div class="about group">
+            <h2>Track IT</h2>
+            <p>Your Business' Partner</p>
+            <a href="#about">About Us</a>
+        </div>
+        <div class="hr"></div>
+        <div class="info group">
+            <h3>More</h3>
+            <ul>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="hr"></div>
+        <div class="follow group">
+            <h3>Follow</h3>
+        <ul>
+            <li><a href=""><i class="fab fa-facebook-f"></i></a></li>
+            <li><a href=""><i class="fab fa-instagram"></i></a></li>
+            <li><a href=""><i class="fab fa-twitter"></i></a></li>
+        </ul>
+        </div>
+    </div>
+    <div class="footer-copyright group">
+        <p> &copy; 2023 by Track IT. All Rights Reserved</p>
+    </div>
+</footer>
+
+    <!--JAVASCRIPT-->
+    <script src="main.js"></script>
+</body>
+</html>
